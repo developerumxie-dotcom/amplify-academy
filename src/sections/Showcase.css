@@ -1,0 +1,135 @@
+/* showcase marquee */
+.sh-band{overflow:hidden}
+.sh-link{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.sh-link:hover{color:#e6ff66}
+
+.sh-mq{
+  display:flex;
+  overflow:hidden;
+  padding-block:8px;
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+}
+
+.sh-track{
+  display:flex;
+  gap:16px;
+  padding-right:16px;
+  flex:none;
+  animation:sh-scroll 46s linear infinite;
+}
+
+.sh-mq:hover .sh-track,
+.sh-mq:focus-within .sh-track{
+  animation-play-state:paused;
+}
+
+@keyframes sh-scroll{
+  to{transform:translateX(-100%)}
+}
+
+.sh-card{
+  flex:none;
+  width:clamp(285px,26vw,350px);
+  padding:14px;
+  border-radius:var(--r);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition:border-color .3s,transform .35s var(--ease);
+}
+
+.sh-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(212,255,0,.45);
+}
+
+.sh-media{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/10;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.1);
+  background:#111;
+}
+
+.sh-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .6s var(--ease);
+}
+
+.sh-card:hover .sh-media img{
+  transform:scale(1.05);
+}
+
+.sh-media::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 45%,rgba(10,10,10,.78));
+  pointer-events:none;
+}
+
+.sh-client{
+  position:absolute;
+  left:10px;
+  bottom:10px;
+  z-index:1;
+  font:600 11px/1 var(--hd);
+  color:#fff;
+  padding:5px 10px;
+  border-radius:99px;
+  background:rgba(10,10,10,.72);
+  border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+
+.sh-meta{
+  display:grid;
+  gap:6px;
+  padding:2px 4px 4px;
+}
+
+.sh-cat{
+  font:700 11px/1 var(--hd);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--lime);
+}
+
+.sh-meta b{
+  font:700 17px/1.2 var(--hd);
+  color:#fff;
+}
+
+.sh-meta p{
+  font-size:13px;
+  line-height:1.45;
+  color:var(--mut);
+}
+
+.sh-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:4px;
+}
+
+.sh-tags span{
+  font:500 11px/1 var(--hd);
+  color:#d6d6d6;
+  padding:5px 9px;
+  border-radius:99px;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--line);
+}
+
+@media (prefers-reduced-motion:reduce){
+  .sh-mq{overflow-x:auto}
+  .sh-track{animation:none}
+}

@@ -1,0 +1,28 @@
+/* footer */
+footer{position:relative;overflow:hidden;border-top:1px solid var(--line);padding:clamp(48px,6vw,76px) max(5vw,16px) 36px;background:linear-gradient(180deg,rgba(16,16,16,.55),rgba(10,10,10,.98))}
+footer .fg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,3.5vw,44px);position:relative;z-index:1}
+footer h4{font:600 13px/1 var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:18px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+footer li,footer p{font-size:15px;color:var(--mut)}
+footer a{text-decoration:none;transition:color .2s}
+footer a:hover{color:#fff}
+
+.fbrand .ftag{margin-top:18px;max-width:36ch;line-height:1.55}
+.fbrand .fparent{margin-top:14px;color:#e5e5e5;font-weight:600}
+.fbrand .fparent a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+
+.fsocials{display:flex;gap:10px;margin-top:20px}
+.fsocials a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#d8d8d8;transition:border-color .25s,background .25s,color .25s,transform .25s var(--ease)}
+.fsocials a svg{width:18px;height:18px}
+.fsocials a:hover{border-color:rgba(212,255,0,.55);background:rgba(212,255,0,.12);color:var(--lime);transform:translateY(-2px)}
+
+.fcontact a,.fcontact .floc{display:inline-flex;align-items:center;gap:10px;color:var(--mut)}
+.fcontact a:hover{color:#fff}
+.fcontact svg{width:17px;height:17px;flex:none;color:var(--lime)}
+.fcontact span{word-break:break-word}
+
+footer .legal{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.fcredit a{color:inherit;font-weight:600;text-decoration:none}
+.fcredit a:hover{color:var(--lime)}
+
+footer .wm{position:absolute;left:50%;bottom:-0.2em;transform:translateX(-50%);font:800 clamp(90px,18vw,240px)/1 var(--cd);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);white-space:nowrap;pointer-events:none;user-select:none}

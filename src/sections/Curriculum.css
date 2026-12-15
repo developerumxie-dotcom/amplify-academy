@@ -1,0 +1,45 @@
+/* roadmap */
+.road{position:relative;display:grid;gap:clamp(20px,3vw,38px);padding-block:10px}
+.road .rail{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.1);transform:translateX(-1px)}
+.road .rail i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--lime);box-shadow:0 0 14px rgba(212,255,0,.7)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center}
+.ph .card{padding:clamp(16px,2.1vw,24px);transition:border-color .5s,transform .5s var(--ease)}
+.ph .dot{width:22px;height:22px;border-radius:50%;margin:auto;background:#222;border:2px solid rgba(255,255,255,.25);transition:background .4s,border-color .4s,box-shadow .4s;position:relative;z-index:1}
+.ph.on .dot{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 8px rgba(212,255,0,.15)}
+.ph.on .card{border-color:rgba(212,255,0,.4)}
+.ph:nth-child(odd) .card{grid-column:3}.ph:nth-child(odd) .side{grid-column:1;grid-row:1;justify-self:end;text-align:right}
+.ph:nth-child(even) .card{grid-column:1;grid-row:1}.ph:nth-child(even) .side{grid-column:3}
+.ph .dot{grid-column:2;grid-row:1}
+.ph .wk{font:600 13px/1 var(--hd);color:var(--lime)}
+.ph h3{font:800 clamp(30px,3.8vw,52px)/.92 var(--cd);text-transform:uppercase;letter-spacing:0;margin:6px 0 8px}
+.ph p{color:var(--mut);font-size:14px;line-height:1.45}
+.ph .side{display:flex;align-items:center}
+.ph:nth-child(odd) .side{justify-content:flex-end}
+.ph:nth-child(even) .side{justify-content:flex-start}
+.ph-stage{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:clamp(128px,13.5vw,172px);
+}
+.ph-video{width:100%;aspect-ratio:1/1;position:relative;pointer-events:none}
+.mv-source{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.mv-canvas,.mv-fallback{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,.65));
+  transition:filter .4s var(--ease);
+}
+.ph.on .mv-canvas{
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,.65)) drop-shadow(0 0 14px rgba(212,255,0,.22));
+}
+.mv-fallback{
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 58%, transparent 94%);
+  mask-image:radial-gradient(circle at 50% 50%, #000 58%, transparent 94%);
+}

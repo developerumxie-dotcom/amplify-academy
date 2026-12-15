@@ -58,7 +58,7 @@ function FinalCta() {
       </div>
       <div className="wrap">
         <div className="msc">
-          <MascotImage src="/images/final-mascot.jpg" alt="Amplify Academy Mascot welcoming you" />
+          <MascotImage src={`${import.meta.env.BASE_URL}images/final-mascot.jpg`} alt="Amplify Academy Mascot welcoming you" />
         </div>
         <h2 id="h-fin">The Future Is Digital.<br /><em>Make It Yours.</em></h2>
         <p>Learn the skills. Create real work. Build your next chapter.</p>

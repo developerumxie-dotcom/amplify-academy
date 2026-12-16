@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import { FAQS } from '../data/content.js';
 import { Btn, Eyebrow, Tbc } from '../components/ui.jsx';
 import { openLeadModal } from '../components/LeadForm.jsx';
-import MascotImage from '../components/MascotImage.jsx';
 import { prefersReducedMotion } from '../hooks/useMotion.js';
 import './Closing.css';
 
@@ -58,7 +57,7 @@ function FinalCta() {
       </div>
       <div className="wrap">
         <div className="msc">
-          <MascotImage src={`${import.meta.env.BASE_URL}images/final-mascot.jpg`} alt="Amplify Academy Mascot welcoming you" />
+          <img src={`${import.meta.env.BASE_URL}images/final-mascot.png`} alt="Amplify Academy Mascot welcoming you" />
         </div>
         <h2 id="h-fin">The Future Is Digital.<br /><em>Make It Yours.</em></h2>
         <p>Learn the skills. Create real work. Build your next chapter.</p>

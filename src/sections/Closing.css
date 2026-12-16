@@ -79,7 +79,9 @@
     pointer-events: none;
     display: grid;
     place-items: center;
-    opacity: .55
+    opacity: .32;
+    -webkit-mask-image: radial-gradient(ellipse 65% 65% at 50% 50%, #000 30%, transparent 80%);
+    mask-image: radial-gradient(ellipse 65% 65% at 50% 50%, #000 30%, transparent 80%)
 }
 
 .final .bg svg {
@@ -128,9 +130,9 @@
     width: 100%;
     height: auto;
     display: block;
-    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-    filter: drop-shadow(0 0 28px rgba(212, 255, 0, .2));
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 66%, transparent 96%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 66%, transparent 96%);
+    filter: drop-shadow(0 0 28px rgba(212, 255, 0, .15));
     animation: mscFloat 4.5s ease-in-out infinite
 }
 

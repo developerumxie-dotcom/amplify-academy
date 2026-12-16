@@ -92,7 +92,8 @@
     font: 800 clamp(52px, 11vw, 170px)/.88 var(--cd);
     text-transform: uppercase;
     letter-spacing: -.005em;
-    position: relative
+    position: relative;
+    z-index: 2
 }
 
 .final h2 em {
@@ -117,8 +118,9 @@
 
 .final .msc {
     position: relative;
+    z-index: 1;
     width: min(440px, 90vw);
-    margin: 0 auto 24px;
+    margin: 0 auto -16px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -130,8 +132,8 @@
     width: 100%;
     height: auto;
     display: block;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 66%, transparent 96%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 66%, transparent 96%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 78%, transparent 100%);
     filter: drop-shadow(0 0 28px rgba(212, 255, 0, .15));
     animation: mscFloat 4.5s ease-in-out infinite
 }

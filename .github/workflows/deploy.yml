@@ -27,13 +27,6 @@ jobs:
           cache: 'npm'
       - name: Install dependencies
         run: npm ci
-      - name: Ensure Pages uses GitHub Actions source
-        run: |
-          curl -sS -X PUT \
-            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${{ github.repository }}/pages" \
-            -d '{"build_type":"workflow"}' || true
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build
@@ -50,6 +43,17 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Wait for legacy branch pages job if active
+        run: |
+          for i in $(seq 1 18); do
+            status=$(curl -sS "https://api.github.com/repos/${{ github.repository }}/actions/runs?head_sha=${{ github.sha }}" \
+              | python3 -c "import sys,json; d=json.load(sys.stdin); r=next((x for x in d.get('workflow_runs',[]) if x.get('name')=='pages build and deployment'), None); print(r['status'] if r else 'none')" || echo "none")
+            echo "legacy pages status: $status"
+            if [ "$status" = "none" ] || [ "$status" = "completed" ]; then
+              break
+            fi
+            sleep 5
+          done
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

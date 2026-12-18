@@ -26,8 +26,10 @@ export default function Modal({ open, onClose, wide = false, children }) {
     <div className={`modal${open ? ' open' : ''}`} role="dialog" aria-modal="true" aria-labelledby="mt"
       onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className={`box glass${wide ? ' wide' : ''}`}>
-        <button className="x" ref={closeRef} onClick={onClose} aria-label="Close">✕</button>
-        <div>{open && children}</div>
+        <div className="modal-bar">
+          <button className="x" ref={closeRef} onClick={onClose} aria-label="Close">✕</button>
+        </div>
+        <div className="modal-body">{open && children}</div>
       </div>
     </div>,
     document.body

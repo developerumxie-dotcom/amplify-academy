@@ -1,14 +1,19 @@
 import { forwardRef, useRef } from 'react';
 import { useInView } from '../hooks/useMotion.js';
+import { navigate } from '../router.js';
 
 /** Show a short message in the global toast (rendered by Overlays). */
 export const toast = (msg) => window.dispatchEvent(new CustomEvent('aa:toast', { detail: msg }));
 
-/** Smooth-scroll helper that respects reduced motion. */
+/** Smooth-scroll helper that switches back to Home if needed and respects reduced motion. */
 export const scrollToId = (sel, block = 'start') => {
   const el = document.querySelector(sel);
+  if (!el) {
+    navigate('home', sel);
+    return;
+  }
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block });
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block });
 };
 
 export function Arrow() {
@@ -21,18 +26,32 @@ export function Check() {
 
 export function LogoMark({ size }) {
   return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" style={size ? { width: size, height: size } : undefined}>
-      <rect width="40" height="40" rx="11" fill="#D4FF00" />
-      <path d="M20 10 8 28h6l6-9 6 9h6z" fill="#0A0A0A" />
-    </svg>
+    <img
+      className="logo-mark"
+      src={`${import.meta.env.BASE_URL}images/amplify-mark.png`}
+      alt=""
+      aria-hidden="true"
+      style={size ? { width: size, height: size } : undefined}
+    />
   );
 }
 
 export function Logo() {
   return (
-    <a className="logo" href="#top" aria-label="Amplify Academy home">
-      <LogoMark />
-      <span>AMPLIFY<small>Academy</small></span>
+    <a
+      className="logo"
+      href="#/"
+      aria-label="Amplify Academy home"
+      onClick={(e) => {
+        e.preventDefault();
+        navigate('home');
+      }}
+    >
+      <img
+        className="logo-img"
+        src={`${import.meta.env.BASE_URL}images/amplify-logo.png`}
+        alt="Amplify Academy"
+      />
     </a>
   );
 }

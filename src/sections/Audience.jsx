@@ -8,8 +8,7 @@ export default function Audience() {
   const [i, setI] = useState(0);
   const [name, text, tags, img] = AUDIENCES[i];
   return (
-    <section className="band" id="audience" aria-labelledby="h-au"
-      style={{ background: 'linear-gradient(180deg,transparent,rgba(21,21,21,.8) 15%,rgba(21,21,21,.8) 85%,transparent)' }}>
+    <section className="band" id="audience" aria-labelledby="h-au">
       <div className="wrap">
         <SectionHeader id="h-au" eyebrow="Who is this academy for?" title={<>Wherever You Are. Whatever Comes <em>Next.</em></>} />
         <div className="aud">

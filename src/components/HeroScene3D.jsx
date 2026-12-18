@@ -62,7 +62,6 @@ export default function HeroScene3D() {
 
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [orbited, setOrbited] = useState(false);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -179,9 +178,6 @@ export default function HeroScene3D() {
       dragging = false;
       activePointerId = null;
       wrap.classList.remove('is-dragging');
-      const moved = Math.abs(targetOrbit.azimuth - BASE_CAM.azimuth) > 0.04 ||
-        Math.abs(targetOrbit.elevation - BASE_CAM.elevation) > 0.04;
-      setOrbited(moved);
     };
 
     const onPointerLeave = () => {
@@ -222,7 +218,8 @@ export default function HeroScene3D() {
     controlsRef.current.resetView = () => {
       targetOrbit.azimuth = BASE_CAM.azimuth;
       targetOrbit.elevation = BASE_CAM.elevation;
-      setOrbited(false);
+      pointerParallax.x = 0;
+      pointerParallax.y = 0;
     };
 
     const loader = new GLTFLoader();
@@ -359,28 +356,29 @@ export default function HeroScene3D() {
 
       {loaded && (
         <div className="stage-hud">
-          <span className="hud-hint">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <path d="M12 3v18M3 12h18M7 7l-4 5 4 5M17 7l4 5-4 5" />
-            </svg>
-            Drag to orbit
-          </span>
           <button
             type="button"
             className="hud-btn"
+            aria-label="Replay intro"
+            title="Replay intro"
             onClick={() => controlsRef.current.replayIntro?.()}
           >
-            Replay Intro
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 6.5v11l9.5-5.5L8 6.5z" />
+            </svg>
           </button>
-          {orbited && (
-            <button
-              type="button"
-              className="hud-btn"
-              onClick={() => controlsRef.current.resetView?.()}
-            >
-              Reset View
-            </button>
-          )}
+          <button
+            type="button"
+            className="hud-btn"
+            aria-label="Reset view"
+            title="Reset view"
+            onClick={() => controlsRef.current.resetView?.()}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
         </div>
       )}
     </div>

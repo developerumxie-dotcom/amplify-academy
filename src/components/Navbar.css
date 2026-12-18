@@ -5,12 +5,12 @@
     left: 0;
     right: 0;
     z-index: 50;
-    padding-inline: max(3vw, 12px);
+    padding-inline: clamp(12px, 2vw, 28px);
     transition: top .3s
 }
 
 .nav .in {
-    max-width: 1320px;
+    max-width: 1380px;
     margin: auto;
     display: flex;
     align-items: center;
@@ -35,27 +35,32 @@
 }
 
 .logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
     text-decoration: none;
-    font: 700 17px/1 var(--hd);
-    letter-spacing: -.01em;
-    flex: none
+    flex: none;
+    line-height: 0;
+    transition: opacity .2s ease, transform .25s var(--ease)
 }
 
-.logo svg {
-    width: 34px;
-    height: 34px
+.logo:hover {
+    opacity: .92
 }
 
-.logo small {
+.logo-img {
+    height: 36px;
+    width: auto;
+    max-width: none;
     display: block;
-    font: 600 10px/1.2 var(--hd);
-    letter-spacing: .2em;
-    color: var(--mut);
-    text-transform: uppercase;
-    margin-top: 3px
+    object-fit: contain;
+    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .45))
+}
+
+.logo-mark {
+    width: 34px;
+    height: 34px;
+    display: block;
+    object-fit: contain
 }
 
 .links {
@@ -103,6 +108,14 @@
     display: flex;
     gap: 8px;
     flex: none
+}
+
+.m-apply {
+    display: none;
+    margin-left: auto;
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 13px
 }
 
 .burger {

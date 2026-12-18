@@ -1,14 +1,85 @@
-/* showcase marquee */
-.sh-band{overflow:hidden}
+/* showcase carousel */
+.sh-band{overflow-x:clip}
 .sh-link{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
 .sh-link:hover{color:#e6ff66}
 
-.sh-mq{
-  display:flex;
+.sh-stage{
+  position:relative;
+}
+
+.sh-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:4;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(14,14,14,.84);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 12px 28px rgba(0,0,0,.65);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:border-color .25s,background .25s,color .25s,transform .25s var(--ease),opacity .25s;
+}
+
+.sh-btn-prev{left:-24px}
+.sh-btn-next{right:-24px}
+
+.sh-btn svg{
+  width:18px;
+  height:18px;
+}
+
+.sh-btn:hover:not(:disabled){
+  border-color:rgba(212,255,0,.75);
+  background:rgba(212,255,0,.18);
+  color:var(--lime);
+  transform:translateY(-50%) scale(1.06);
+}
+
+.sh-btn:active:not(:disabled){
+  transform:translateY(-50%) scale(.95);
+}
+
+.sh-btn:disabled{
+  opacity:.25;
+  pointer-events:none;
+}
+
+.sh-prog{
+  margin:14px auto 0;
+  max-width:220px;
+  height:3px;
+  border-radius:99px;
+  background:rgba(255,255,255,.1);
   overflow:hidden;
-  padding-block:8px;
-  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+}
+
+.sh-prog span{
+  display:block;
+  width:100%;
+  height:100%;
+  transform-origin:0 50%;
+  background:linear-gradient(90deg,rgba(212,255,0,.55),var(--lime));
+  transition:transform .2s ease-out;
+}
+
+.sh-scroller{
+  display:flex;
+  overflow-x:auto;
+  overflow-y:visible;
+  padding:8px 18px 14px;
+  scroll-padding-inline:18px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
 }
 
 .sh-track{
@@ -16,32 +87,32 @@
   gap:16px;
   padding-right:16px;
   flex:none;
-  animation:sh-scroll 46s linear infinite;
 }
 
-.sh-mq:hover .sh-track,
-.sh-mq:focus-within .sh-track{
-  animation-play-state:paused;
-}
-
-@keyframes sh-scroll{
-  to{transform:translateX(-100%)}
+.sh-scroller::-webkit-scrollbar{
+  display:none;
 }
 
 .sh-card{
   flex:none;
-  width:clamp(285px,26vw,350px);
+  width:clamp(300px,28vw,360px);
   padding:14px;
   border-radius:var(--r);
   display:flex;
   flex-direction:column;
   gap:12px;
+  scroll-snap-align:start;
   transition:border-color .3s,transform .35s var(--ease);
 }
 
-.sh-card:hover{
-  transform:translateY(-4px);
-  border-color:rgba(212,255,0,.45);
+@media (hover:hover){
+  .sh-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(212,255,0,.45);
+  }
+  .sh-card:hover .sh-media img{
+    transform:scale(1.05);
+  }
 }
 
 .sh-media{
@@ -60,10 +131,6 @@
   object-fit:cover;
   display:block;
   transition:transform .6s var(--ease);
-}
-
-.sh-card:hover .sh-media img{
-  transform:scale(1.05);
 }
 
 .sh-media::after{
@@ -90,7 +157,9 @@
 }
 
 .sh-meta{
-  display:grid;
+  flex:1;
+  display:flex;
+  flex-direction:column;
   gap:6px;
   padding:2px 4px 4px;
 }
@@ -117,7 +186,8 @@
   display:flex;
   flex-wrap:wrap;
   gap:6px;
-  margin-top:4px;
+  margin-top:auto;
+  padding-top:6px;
 }
 
 .sh-tags span{
@@ -129,7 +199,34 @@
   border:1px solid var(--line);
 }
 
-@media (prefers-reduced-motion:reduce){
-  .sh-mq{overflow-x:auto}
-  .sh-track{animation:none}
+@media (max-width:1460px){
+  .sh-btn-prev{left:8px}
+  .sh-btn-next{right:8px}
+}
+
+@media (max-width:720px){
+  .sh-btn{
+    display:none;
+  }
+  .sh-dup{
+    display:none;
+  }
+  .sh-prog{
+    max-width:100%;
+  }
+  .sh-scroller{
+    scroll-snap-type:x mandatory;
+    margin-inline:calc(var(--gutter) * -1);
+    padding-inline:var(--gutter);
+    scroll-padding-inline:var(--gutter);
+    mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+  }
+  .sh-track{
+    gap:12px;
+    padding-right:0;
+  }
+  .sh-card{
+    width:min(82vw,320px);
+  }
 }

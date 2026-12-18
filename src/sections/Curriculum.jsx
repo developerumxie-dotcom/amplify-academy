@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import { PHASES } from '../data/content.js';
 import { Glass, SectionHeader } from '../components/ui.jsx';
-import MascotVideo from '../components/MascotVideo.jsx';
 import { useScroll } from '../hooks/useMotion.js';
 import './Curriculum.css';
 
@@ -37,8 +36,15 @@ export default function Curriculum() {
               <span className="dot" ref={(el) => (dots.current[i] = el)} />
               <div className="side">
                 <div className="ph-stage">
-                  <div className="ph-video">
-                    <MascotVideo src={`${import.meta.env.BASE_URL}${p.video}`} label={`${p.t}: ${p.who}`} />
+                  <div className="ph-mascot">
+                    <div className="ph-dots" aria-hidden="true">
+                      <span /><span /><span /><span /><span /><span /><span />
+                    </div>
+                    <img
+                      src={`${import.meta.env.BASE_URL}${p.img}`}
+                      alt={`${p.t}: ${p.who}`}
+                      loading="lazy"
+                    />
                   </div>
                 </div>
               </div>

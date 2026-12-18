@@ -58,7 +58,7 @@ function Tools() {
 export default function Hero() {
   return (
     <>
-      <section className="band hero" aria-labelledby="h-hero">
+      <section className="band hero" id="home" aria-labelledby="h-hero">
         <div className="hero-bg" aria-hidden="true">
           <div className="hero-glow" />
           <div className="hero-beam" />
@@ -66,23 +66,27 @@ export default function Hero() {
 
         <div className="wrap hero-grid">
           <div className="hero-header">
-            <Eyebrow>The Career Launchpad</Eyebrow>
-            <h1 id="h-hero">
-              From Learner to{' '}
-              <span className="ir">Industry-Ready.
-                <svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M4 14 C 100 4, 220 4, 396 10" />
-                </svg>
-              </span>
-            </h1>
-            <p className="sub">Build Skills. Build Brands. <span className="lime">Build Your Future.</span></p>
-            <p className="lead">
-              Master digital marketing, content creation, video editing, artificial intelligence, sales funnels and agency
-              building through practical learning and real-world industry exposure.
-            </p>
-            <div className="acts">
-              <Btn pri mag href="#programs">Start Your Journey <Arrow /></Btn>
-              <Btn mag href="#curriculum">Explore Academy</Btn>
+            <div className="hero-title-group">
+              <Eyebrow>The Career Launchpad</Eyebrow>
+              <h1 id="h-hero">
+                From Learner to{' '}
+                <span className="ir">Industry-Ready.
+                  <svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M4 14 C 100 4, 220 4, 396 10" />
+                  </svg>
+                </span>
+              </h1>
+            </div>
+            <div className="hero-brief-group">
+              <p className="sub">Build Skills. Build Brands. <span className="lime">Build Your Future.</span></p>
+              <p className="lead">
+                Master digital marketing, content creation, video editing, artificial intelligence, sales funnels and agency
+                building through practical learning and real-world industry exposure.
+              </p>
+              <div className="acts">
+                <Btn pri mag href="#programs">Start Your Journey <Arrow /></Btn>
+                <Btn mag href="#roadmap">Explore Academy</Btn>
+              </div>
             </div>
           </div>
 

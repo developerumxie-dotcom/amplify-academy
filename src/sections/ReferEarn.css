@@ -1,0 +1,142 @@
+/* refer & earn */
+.ref-band{
+  background:linear-gradient(180deg,transparent,rgba(21,21,21,.72) 16%,rgba(21,21,21,.72) 84%,transparent);
+}
+
+.ref-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(28px,4.5vw,60px);
+  align-items:center;
+}
+
+.ref-steps{
+  list-style:none;
+  margin:28px 0 0;
+  padding:0;
+  border-top:1px solid var(--line);
+}
+
+.ref-steps li{
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.ref-num{
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font:700 14px/1 var(--hd);
+  color:var(--lime);
+  background:rgba(212,255,0,.1);
+  border:1px solid rgba(212,255,0,.28);
+}
+
+.ref-steps b{
+  display:block;
+  font:700 17px/1.25 var(--hd);
+  color:#fff;
+  margin-bottom:4px;
+}
+
+.ref-steps p{
+  font-size:14px;
+  line-height:1.5;
+  color:var(--mut);
+}
+
+.ref-card{
+  padding:clamp(22px,3.2vw,38px);
+  display:grid;
+  gap:20px;
+}
+
+.ref-card-head h3{
+  font-size:clamp(22px,2.4vw,28px);
+  margin-bottom:6px;
+}
+
+.ref-card-head p{
+  font-size:14.5px;
+  color:var(--mut);
+}
+
+.ref-rewards{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.ref-rw{
+  padding:16px;
+  border-radius:16px;
+  background:rgba(0,0,0,.32);
+  border:1px solid var(--line);
+  display:grid;
+  gap:4px;
+}
+
+.ref-rw small{
+  font:600 11.5px/1 var(--hd);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+
+.ref-rw strong{
+  font:800 clamp(20px,2.2vw,26px)/1.1 var(--hd);
+  color:var(--lime);
+  margin-top:4px;
+}
+
+.ref-rw span{
+  font-size:13px;
+  color:#d6d6d6;
+}
+
+.ref-input{
+  display:grid;
+  gap:8px;
+}
+
+.ref-input label{
+  font:600 13px/1 var(--hd);
+  color:var(--mut);
+}
+
+.ref-input .inp{
+  width:100%;
+  min-height:48px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.05);
+  padding:0 14px;
+  font-size:15.5px;
+}
+
+.ref-acts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+@media (max-width:980px){
+  .ref-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+
+@media (max-width:640px){
+  .ref-rewards{
+    grid-template-columns:1fr;
+  }
+  .ref-acts .btn{
+    flex:1 1 100%;
+  }
+}

@@ -1,10 +1,71 @@
 /* admissions */
-.adm{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
-.facts div{padding:18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.facts small{display:block;font-size:13px;color:var(--mut);margin-bottom:8px}
-.facts b{font:600 17px/1.3 var(--hd);display:block;margin-bottom:8px}
-.qacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.adm-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px 32px;
+  margin-bottom:clamp(28px,4.5vw,48px);
+}
+.adm-acts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.adm{
+  display:grid;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(28px,4.5vw,60px);
+  align-items:start;
+}
+.adm-list{
+  margin:0;
+  padding:0;
+  border-top:1px solid var(--line);
+}
+.adm-row{
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr);
+  gap:16px;
+  align-items:center;
+  padding:18px 4px;
+  border-bottom:1px solid var(--line);
+  transition:padding-left .28s var(--ease),border-color .28s;
+}
+.adm-row:hover{
+  padding-left:8px;
+  border-bottom-color:rgba(212,255,0,.35);
+}
+.adm-ic{
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:rgba(212,255,0,.08);
+  border:1px solid rgba(212,255,0,.22);
+  color:var(--lime);
+  flex:none;
+}
+.adm-ic svg{
+  width:18px;
+  height:18px;
+}
+.adm-txt{
+  display:grid;
+  gap:4px;
+}
+.adm-txt dt{
+  font:600 12px/1.2 var(--hd);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.adm-txt dd{
+  margin:0;
+  font:600 16.5px/1.35 var(--hd);
+  color:#fff;
+}
 .form{padding:clamp(22px,3.4vw,40px)}
 .lf-modes{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:18px}
 .lf-modes button{border:0;background:none;color:var(--mut);padding:8px 14px;border-radius:99px;font:600 13px/1 var(--hd);cursor:pointer;transition:background .2s,color .2s}
@@ -32,3 +93,39 @@
 .ok .tick{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);cursor:pointer}
 .consent input{width:20px;height:20px;accent-color:var(--lime);margin-top:2px;flex:none}
+
+@media (max-width:720px){
+  .adm-head{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .adm-acts{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .adm-acts .btn{
+    width:100%;
+    padding:0 14px;
+    font-size:13.5px;
+  }
+  .adm-row{
+    padding:15px 0;
+    gap:14px;
+  }
+  .adm-row:hover{
+    padding-left:0;
+  }
+  .adm-txt dd{
+    font-size:15.5px;
+  }
+  .form{
+    padding:20px 16px;
+  }
+}
+
+@media (max-width:420px){
+  .adm-acts{
+    grid-template-columns:1fr;
+  }
+}

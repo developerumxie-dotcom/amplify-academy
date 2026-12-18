@@ -119,8 +119,8 @@
 .final .msc {
     position: relative;
     z-index: 1;
-    width: min(440px, 90vw);
-    margin: 0 auto -16px;
+    width: min(560px, 94vw);
+    margin: 0 auto -24px;
     display: flex;
     justify-content: center;
     align-items: center;

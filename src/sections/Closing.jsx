@@ -1,13 +1,13 @@
 import { useRef } from 'react';
 import { FAQS } from '../data/content.js';
-import { Btn, Eyebrow, Tbc } from '../components/ui.jsx';
+import { Btn, Eyebrow } from '../components/ui.jsx';
 import { openLeadModal } from '../components/LeadForm.jsx';
 import { prefersReducedMotion } from '../hooks/useMotion.js';
 import './Closing.css';
 
 const BIRD = 'M300 250 L150 190 L30 100 L115 222 L60 246 L168 286 L118 318 L232 318 L300 384 L368 318 L482 318 L432 286 L540 246 L485 222 L570 100 L450 190 Z';
 
-function FaqItem({ q, a, tbc, listRef }) {
+function FaqItem({ q, a, listRef }) {
   const det = useRef(null), ans = useRef(null);
   const toggle = (e) => {
     if (prefersReducedMotion()) return;
@@ -25,7 +25,7 @@ function FaqItem({ q, a, tbc, listRef }) {
   return (
     <details ref={det}>
       <summary onClick={toggle}>{q}<i aria-hidden="true" /></summary>
-      <div className="ans" ref={ans}>{a}{tbc && <> <Tbc /></>}</div>
+      <div className="ans" ref={ans}>{a}</div>
     </details>
   );
 }
@@ -38,9 +38,9 @@ function Faq() {
         <div>
           <Eyebrow>Questions</Eyebrow>
           <h2 className="h2" id="h-fq" style={{ marginTop: 16 }}>Frequently Asked <em>Questions.</em></h2>
-          <p className="lead" style={{ marginTop: 18 }}>Some answers depend on details still being finalised and are marked to be confirmed.</p>
+          <p className="lead" style={{ marginTop: 18 }}>Clear answers on eligibility, hands-on projects, tools, certification and career support.</p>
         </div>
-        <div ref={list}>{FAQS.map(([q, a, tbc]) => <FaqItem key={q} q={q} a={a} tbc={tbc} listRef={list} />)}</div>
+        <div ref={list}>{FAQS.map(([q, a]) => <FaqItem key={q} q={q} a={a} listRef={list} />)}</div>
       </div>
     </section>
   );

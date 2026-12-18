@@ -1,5 +1,5 @@
 /* footer */
-footer{position:relative;overflow:hidden;border-top:1px solid var(--line);padding:clamp(48px,6vw,76px) max(5vw,16px) 36px;background:linear-gradient(180deg,rgba(16,16,16,.55),rgba(10,10,10,.98))}
+footer{position:relative;overflow:hidden;border-top:1px solid var(--line);padding:clamp(48px,6vw,76px) var(--gutter) 36px;background:linear-gradient(180deg,rgba(16,16,16,.55),rgba(10,10,10,.98))}
 footer .fg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,3.5vw,44px);position:relative;z-index:1}
 footer h4{font:600 13px/1 var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:18px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
@@ -7,6 +7,7 @@ footer li,footer p{font-size:15px;color:var(--mut)}
 footer a{text-decoration:none;transition:color .2s}
 footer a:hover{color:#fff}
 
+footer .logo-img{height:44px}
 .fbrand .ftag{margin-top:18px;max-width:36ch;line-height:1.55}
 .fbrand .fparent{margin-top:14px;color:#e5e5e5;font-weight:600}
 .fbrand .fparent a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}

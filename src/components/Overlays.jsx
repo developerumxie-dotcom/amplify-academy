@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { ASSISTANT_LINKS, SITE } from '../data/content.js';
-import { Btn, scrollToId } from './ui.jsx';
+import { scrollToId } from './ui.jsx';
 import { LeadModal, openLeadModal } from './LeadForm.jsx';
 import { hasFinePointer, prefersReducedMotion, useScroll } from '../hooks/useMotion.js';
+import { navigate, ROUTES } from '../router.js';
 import './Overlays.css';
 
 export const whatsappUrl = () =>
@@ -79,21 +80,21 @@ function Assistant() {
   );
 }
 
-function DraftNote() {
-  const [state, setState] = useState('show'); // show | fading | gone
-  useEffect(() => {
-    const t1 = setTimeout(() => setState((s) => (s === 'show' ? 'fading' : s)), 12000);
-    const t2 = setTimeout(() => setState('gone'), 12700);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, []);
-  if (state === 'gone') return null;
-  return (
-    <div className="draftnote glass" style={state === 'fading' ? { transition: 'opacity .6s', opacity: 0 } : undefined}>
-      <span>Draft preview. Dashed tags mark placeholders.</span>
-      <button aria-label="Hide note" onClick={() => setState('gone')}>✕</button>
-    </div>
-  );
-}
+const TAB_ICONS = {
+  home: <><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h5v-6h4v6h5V9.5" /></>,
+  courses: <><rect x="3" y="4" width="7" height="7" rx="1.5" /><rect x="14" y="4" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>,
+  services: <><rect x="2.5" y="7" width="19" height="13" rx="2" /><path d="M8 7V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V7" /></>,
+  admissions: <><rect x="4" y="3.5" width="16" height="17" rx="2" /><path d="M8 8.5h8M8 12.5h8M8 16.5h5" /></>,
+  refer: <><path d="M20 12v8H4v-8" /><rect x="2" y="7" width="20" height="5" rx="1.5" /><path d="M12 20V7M12 7c-1.8 0-3.5-1.2-3.5-2.6S10 2 12 4.5C14 2 15.5 3 15.5 4.4S13.8 7 12 7z" /></>,
+};
+
+const TABS = [
+  ['home', 'Home'],
+  ['courses', 'Courses'],
+  ['services', 'Services'],
+  ['admissions', 'Admissions'],
+  ['refer', 'Refer'],
+];
 
 function Toast() {
   const [msg, setMsg] = useState('');
@@ -107,17 +108,31 @@ function Toast() {
   return <div className={`toast glass${on ? ' on' : ''}`} role="status">{msg}</div>;
 }
 
-export default function Overlays() {
+export default function Overlays({ page = 'home' }) {
   return (
     <>
       <Background />
       <Assistant />
-      <div className="mbar glass">
-        <Btn pri onClick={() => openLeadModal('apply')}>Apply Now</Btn>
-        <Btn href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp</Btn>
-      </div>
+      <nav className="mbar glass" aria-label="Mobile app navigation">
+        {TABS.map(([id, label]) => (
+          <a
+            key={id}
+            href={ROUTES[id]}
+            className={`mbar-tab${page === id ? ' on' : ''}`}
+            aria-current={page === id ? 'page' : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate(id);
+            }}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {TAB_ICONS[id]}
+            </svg>
+            <span>{label}</span>
+          </a>
+        ))}
+      </nav>
       <LeadModal />
-      <DraftNote />
       <Toast />
     </>
   );

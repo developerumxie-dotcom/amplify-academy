@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { COURSES } from '../data/content.js';
 import { Arrow, Btn, Eyebrow, SectionHeader } from '../components/ui.jsx';
 import Modal from '../components/Modal.jsx';
 import CourseVisual from '../components/CourseVisual.jsx';
 import { openLeadModal } from '../components/LeadForm.jsx';
+import { navigate } from '../router.js';
 import './Programs.css';
 
 const COURSE_ACCENTS = {
@@ -134,8 +135,18 @@ function CourseModal({ course, index, onClose }) {
   );
 }
 
-export default function Programs() {
+export default function Programs({ filterIds = null, headerSlot = null, hideMore = false }) {
   const [openIdx, setOpenIdx] = useState(null);
+  const [swipePct, setSwipePct] = useState(0);
+  const gridRef = useRef(null);
+  const visible = filterIds ? COURSES.filter((c) => filterIds.has(c.id)) : COURSES;
+
+  const onGridScroll = () => {
+    const el = gridRef.current;
+    if (!el) return;
+    const max = Math.max(0, el.scrollWidth - el.clientWidth);
+    setSwipePct(max > 0 ? Math.min(1, Math.max(0, el.scrollLeft / max)) : 0);
+  };
 
   return (
     <section
@@ -160,33 +171,59 @@ export default function Programs() {
           lead="Eight industry-ready courses combining creative craft, paid media, AI workflows, and agency execution. Click any course to inspect every module step by step."
         />
 
-        <div id="curriculum" className="cgrid" role="list" aria-label="Available courses">
-          {COURSES.map((c, i) => (
-            <button
-              key={c.id}
-              type="button"
-              className="ccard glass"
-              style={{ '--c-accent': COURSE_ACCENTS[c.id] || 'var(--lime)' }}
-              aria-haspopup="dialog"
-              onClick={() => setOpenIdx(i)}
-            >
-              <CourseVisual id={c.id} className="ccard-vis" />
+        {headerSlot}
 
-              <h3>{c.t}</h3>
-              <p>{c.d}</p>
+        <div
+          ref={gridRef}
+          id="curriculum"
+          className={`cgrid${!hideMore ? ' cgrid-swipe' : ''}`}
+          role="list"
+          aria-label="Available courses"
+          onScroll={!hideMore ? onGridScroll : undefined}
+        >
+          {visible.map((c) => {
+            const idx = COURSES.indexOf(c);
+            return (
+              <button
+                key={c.id}
+                type="button"
+                className="ccard glass"
+                style={{ '--c-accent': COURSE_ACCENTS[c.id] || 'var(--lime)' }}
+                aria-haspopup="dialog"
+                onClick={() => setOpenIdx(idx)}
+              >
+                <CourseVisual id={c.id} className="ccard-vis" />
 
-              <div className="ccard-tools">
-                {c.tools.slice(0, 3).map((t) => <span key={t}>{t}</span>)}
-                {c.tools.length > 3 && <span>+{c.tools.length - 3}</span>}
-              </div>
+                <h3>{c.t}</h3>
+                <p>{c.d}</p>
 
-              <div className="ccard-foot">
-                <span>Course {String(i + 1).padStart(2, '0')}</span>
-                <b>View modules <Arrow /></b>
-              </div>
-            </button>
-          ))}
+                <div className="ccard-tools">
+                  {c.tools.slice(0, 3).map((t) => <span key={t}>{t}</span>)}
+                  {c.tools.length > 3 && <span>+{c.tools.length - 3}</span>}
+                </div>
+
+                <div className="ccard-foot">
+                  <span>Course {String(idx + 1).padStart(2, '0')}</span>
+                  <b>View modules <Arrow /></b>
+                </div>
+              </button>
+            );
+          })}
         </div>
+
+        {!hideMore && (
+          <>
+            <div className="cgrid-mhint" aria-hidden="true">
+              <span>Swipe courses</span>
+              <div className="cgrid-prog"><i style={{ transform: `scaleX(${Math.max(0.14, swipePct)})` }} /></div>
+            </div>
+            <div className="sec-more">
+              <Btn mag href="#/courses" onClick={(e) => { e.preventDefault(); navigate('courses'); }}>
+                Explore More Courses <Arrow />
+              </Btn>
+            </div>
+          </>
+        )}
       </div>
 
       <Modal open={openIdx !== null} onClose={() => setOpenIdx(null)} wide>

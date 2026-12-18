@@ -17,10 +17,11 @@ export const SITE = {
 };
 
 export const NAV = [
-  ['programs', 'Courses'],
-  ['roadmap', 'Roadmap'],
-  ['showcase', 'Work'],
+  ['home', 'Home'],
+  ['courses', 'Courses'],
+  ['services', 'Services'],
   ['admissions', 'Admissions'],
+  ['refer', 'Refer & Earn'],
 ];
 
 export const PILLARS = [
@@ -424,10 +425,10 @@ export const COURSES = [
 
 // Proposed phases — duration and syllabus to be confirmed
 export const PHASES = [
-  { wk: 'Week 1–2', t: 'Discover', d: 'Digital foundations, marketing strategy and industry tools.', video: 'videos/phases/step-1-discover-web.mp4', who: 'The learner' },
-  { wk: 'Week 3–4', t: 'Create', d: 'Content creation, design, shooting and professional editing.', video: 'videos/phases/step-2-create-web.mp4', who: 'The creator' },
-  { wk: 'Week 5–6', t: 'Execute', d: 'Advertising campaigns, AI workflows, funnels and automation.', video: 'videos/phases/step-3-execute-web.mp4', who: 'The digital professional' },
-  { wk: 'Week 7–8', t: 'Launch', d: 'Practical projects, portfolio building, freelancing and agency fundamentals.', video: 'videos/phases/step-4-launch-web.mp4', who: 'The entrepreneur' },
+  { wk: 'Week 1–2', t: 'Discover', d: 'Digital foundations, marketing strategy and industry tools.', img: 'images/phases/step-1-discover.png', who: 'The learner' },
+  { wk: 'Week 3–4', t: 'Create', d: 'Content creation, design, shooting and professional editing.', img: 'images/phases/step-2-create.png', who: 'The creator' },
+  { wk: 'Week 5–6', t: 'Execute', d: 'Advertising campaigns, AI workflows, funnels and automation.', img: 'images/phases/step-3-execute.png', who: 'The digital professional' },
+  { wk: 'Week 7–8', t: 'Launch', d: 'Practical projects, portfolio building, freelancing and agency fundamentals.', img: 'images/phases/step-4-launch.png', who: 'The entrepreneur' },
 ];
 
 export const CHALLENGE_TYPES = [['Ad strategy', 'Budgets and targeting'], ['Content', 'Hooks and retention'], ['Branding', 'Identity decisions'], ['AI prompting', 'Getting useful output']];
@@ -538,22 +539,26 @@ export const BATCH_FACTS = [
 export const OCCUPATIONS = ['College student', 'Graduate', 'Working professional', 'Content creator', 'Freelancer', 'Business owner', 'Other'];
 export const INTERESTS = ['Digital marketing', 'Content creation', 'Video editing', 'Branding and design', 'AI and automation', 'Websites and funnels', 'Performance ads', 'Freelancing and agency'];
 
-// [question, answer, to be confirmed?]
 export const FAQS = [
-  ['Who can join Amplify Academy?', 'Students, graduates, working professionals, creators, freelancers and business owners. Final eligibility criteria will be shared before admissions open.', true],
-  ['Do I need prior experience?', 'No prior marketing or design experience is planned as a requirement. The program starts from digital foundations and builds up through practical projects.', true],
-  ['What does the curriculum cover?', 'Eight modules: digital marketing and strategy, content creation, video editing and motion, branding and design, AI tools and automation, websites and funnels, performance marketing, and freelancing and agency building.', true],
-  ['Which AI tools will I learn?', 'The draft curriculum includes ChatGPT, Gemini, Claude and automation platforms, used for copy, creatives, scripts and workflows. The final tool list will be confirmed with the syllabus.', true],
-  ['Will I get a certificate?', 'Yes, an Amplify Academy certificate on completing the program and its projects. It is an academy certificate, not a government accreditation.', false],
-  ['Will I work on practical projects?', 'Yes. Every module includes assignments, and the final phase focuses on real projects and building your portfolio.', false],
-  ['Will I learn freelancing?', 'Yes. Module 8 covers choosing services, pricing, proposals, client onboarding and agency foundations.', false],
-  ['What are the fees?', 'Fee details are being finalised and will be shared during free career counselling.', true],
-  ['Do you offer career support?', 'Career counselling, portfolio guidance and freelancing support are part of the plan. Placement guarantees are not offered.', true],
+  ['Who can join Amplify Academy?', 'Students, graduates, working professionals, creators, freelancers and business owners looking to build practical digital, creative and AI skills.', false],
+  ['Do I need prior experience?', 'No prior marketing, design or editing experience is required. Every track starts from digital foundations and builds step by step through practical projects.', false],
+  ['What does the curriculum cover?', 'Eight industry-ready modules: digital marketing and strategy, content creation, video editing and motion graphics, branding and design, AI tools and automation, websites and funnels, performance ads, and freelancing and agency building.', false],
+  ['Which AI and industry tools will I learn?', 'You will use ChatGPT, Gemini, Claude and no-code automation platforms alongside Meta Ads, Google Ads, GA4, Premiere Pro, After Effects, Photoshop, Figma and Canva.', false],
+  ['Will I work on practical projects?', 'Yes. Every module ends in a hands-on assignment, and the final phase focuses on real agency-style deliverables so you graduate with a portfolio you can show clients or employers.', false],
+  ['Will I get a certificate?', 'Yes, you receive an Amplify Academy certificate upon completing the program and its practical portfolio requirements. It is an academy certificate, not a government accreditation.', false],
+  ['What are the fees and career support options?', 'Fee details and batch schedules are shared directly during your free one-to-one career counselling call. You also get portfolio guidance, freelancing systems and agency-building support.', false],
+];
+
+export const REFERRAL_STEPS = [
+  ['01', 'Share with a friend', 'Send an invite on WhatsApp or copy the message in one tap.'],
+  ['02', 'Your friend joins', 'They mention your name during counselling and get a Welcome Bonus on their fee.'],
+  ['03', 'You earn 500 Credits', 'Earn 500 Credits for every friend who enrolls—stack them to save on your course fees.'],
 ];
 
 export const ASSISTANT_LINKS = [
   ['#programs', 'Which career fits me?'],
   ['#curriculum', 'Show me the curriculum'],
+  ['#refer', 'Refer & Earn'],
   ['#challenge', 'Take the challenge'],
   ['#admissions', 'Book free counselling', 'counsel'],
 ];

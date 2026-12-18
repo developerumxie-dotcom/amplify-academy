@@ -36,15 +36,16 @@ export function useInView(ref, threshold = 0.6) {
 }
 
 /** Id of the <main> section in the middle of the viewport ('' for sections without an id). */
-export function useScrollSpy() {
+export function useScrollSpy(dep = '') {
   const [active, setActive] = useState('');
   useEffect(() => {
+    setActive('');
     const io = new IntersectionObserver((es) => {
       es.forEach((e) => { if (e.isIntersecting) setActive(e.target.id || ''); });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('main > section').forEach((s) => io.observe(s));
+    document.querySelectorAll('.app-layer:not(.app-layer-out) > section').forEach((s) => io.observe(s));
     return () => io.disconnect();
-  }, []);
+  }, [dep]);
   return active;
 }
 

@@ -3,6 +3,8 @@ import { CHALLENGE_TYPES, QUESTIONS } from '../data/content.js';
 import { Btn, Eyebrow, Glass } from '../components/ui.jsx';
 import './Challenge.css';
 
+const KEYS = ['A', 'B', 'C', 'D'];
+
 function Result({ answers, onRetry }) {
   const [grow, setGrow] = useState(false);
   useEffect(() => { const r = requestAnimationFrame(() => requestAnimationFrame(() => setGrow(true))); return () => cancelAnimationFrame(r); }, []);
@@ -12,8 +14,10 @@ function Result({ answers, onRetry }) {
   const top = QUESTIONS.map((q, i) => [q.k, answers[i]]).sort((a, b) => b[1] - a[1])[0][0];
   return (
     <div className="res fade">
-      <div className="qtop"><span>Your skill assessment</span><span className="lime">{pct}%</span></div>
-      <div className="prog"><i style={{ width: '100%' }} /></div>
+      <div className="qtop"><span>Your skill assessment</span><span className="qbadge">{pct}%</span></div>
+      <div className="qsteps" aria-hidden="true">
+        {QUESTIONS.map((item) => <span key={item.k} className="done" />)}
+      </div>
       <h3>{level}</h3>
       <p className="mut" style={{ marginBottom: 16 }}>Your strongest area today is {top.toLowerCase()}. The program is built to grow every bar below.</p>
       {QUESTIONS.map((q, i) => (
@@ -23,7 +27,7 @@ function Result({ answers, onRetry }) {
           <span className="mut">{answers[i]}/2</span>
         </div>
       ))}
-      <div className="fnav">
+      <div className="fnav ref-res-acts">
         <Btn sm onClick={onRetry}>Try again</Btn>
         <Btn pri sm href="#programs">Find my career path</Btn>
       </div>
@@ -54,18 +58,38 @@ export default function Challenge() {
           <Eyebrow>The Amplify Challenge</Eyebrow>
           <h2 className="h2" id="h-ch" style={{ marginTop: 16 }}>Think You Have What It <em>Takes?</em></h2>
           <p className="lead" style={{ marginTop: 18 }}>Five real-world scenarios. Make the call, get instant feedback, and see your skill profile at the end.</p>
-          <div className="ctype">{CHALLENGE_TYPES.map(([t, d]) => <div key={t}><b>{t}</b><span>{d}</span></div>)}</div>
+          <div className="ctype">
+            {CHALLENGE_TYPES.map(([t, d]) => (
+              <div key={t} className={q?.k === t ? 'on' : ''}>
+                <b>{t}</b>
+                <span>{d}</span>
+              </div>
+            ))}
+          </div>
         </div>
         <Glass className="qbox" aria-live="polite">
           {qi >= QUESTIONS.length ? <Result answers={answers} onRetry={retry} /> : (
             <>
-              <div className="qtop"><span>Challenge {qi + 1} of {QUESTIONS.length}</span><span className="lime">{q.k}</span></div>
-              <div className="prog"><i style={{ width: `${(qi / QUESTIONS.length) * 100}%` }} /></div>
+              <div className="qtop">
+                <span>Question {qi + 1} of {QUESTIONS.length}</span>
+                <span className="qbadge">{q.k}</span>
+              </div>
+              <div className="qsteps" aria-hidden="true">
+                {QUESTIONS.map((item, idx) => (
+                  <span key={item.k} className={idx < qi ? 'done' : idx === qi ? 'cur' : ''} />
+                ))}
+              </div>
               <h3>{q.q}</h3>
               <div className="opts">
                 {q.o.map(([text], i) => {
-                  const cls = picked === null ? '' : i === best ? ' best' : i === picked ? ' bad' : '';
-                  return <button key={text} className={`opt${cls}`} disabled={picked !== null} onClick={() => choose(i)}>{text}</button>;
+                  const cls = picked === null ? '' : i === best ? ' best' : i === picked ? ' bad' : ' dim';
+                  const mark = picked === null ? KEYS[i] : i === best ? '✓' : i === picked ? '✕' : KEYS[i];
+                  return (
+                    <button key={text} className={`opt${cls}`} disabled={picked !== null} onClick={() => choose(i)}>
+                      <span className="opt-key" aria-hidden="true">{mark}</span>
+                      <span className="opt-txt">{text}</span>
+                    </button>
+                  );
                 })}
               </div>
               {picked !== null && (
@@ -75,9 +99,9 @@ export default function Challenge() {
                       {score === 2 ? 'Strong call.' : score === 1 ? 'Close, but there is a better move.' : 'Not quite.'}
                     </b>{' '}{q.f}
                   </div>
-                  <div className="fnav"><span />
-                    <button ref={nextRef} type="button" className="btn pri sm" onClick={next}>
-                      {qi < QUESTIONS.length - 1 ? 'Next challenge' : 'See my results'}
+                  <div className="fnav">
+                    <button ref={nextRef} type="button" className="btn pri sm qnext" onClick={next}>
+                      {qi < QUESTIONS.length - 1 ? 'Next question →' : 'See my results →'}
                     </button>
                   </div>
                 </>

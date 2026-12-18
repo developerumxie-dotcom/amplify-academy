@@ -1,10 +1,11 @@
 import { SITE } from '../data/content.js';
 import { Logo } from './ui.jsx';
+import { navigate, ROUTES } from '../router.js';
 import './Footer.css';
 
 const COLS = [
-  ['Programs', [['#programs', 'Courses'], ['#roadmap', '60-Day Roadmap'], ['#certificate', 'Certification']]],
-  ['Academy', [['#showcase', 'Agency Work'], ['#audience', 'Who It’s For'], ['#admissions', 'Admissions'], ['#faq', 'FAQ']]],
+  ['Explore', [['courses', 'Courses', true], ['services', 'Services', true], ['admissions', 'Admissions', true], ['refer', 'Refer & Earn', true]]],
+  ['Academy', [['#roadmap', '60-Day Roadmap'], ['#certificate', 'Certification'], ['#audience', 'Who It’s For'], ['#faq', 'FAQ']]],
 ];
 
 const SOCIAL_ICONS = {
@@ -60,8 +61,19 @@ export default function Footer() {
           <div key={h}>
             <h4>{h}</h4>
             <ul>
-              {links.map(([href, t]) => (
-                <li key={href}><a href={href}>{t}</a></li>
+              {links.map(([target, t, isPage]) => (
+                <li key={target}>
+                  <a
+                    href={isPage ? ROUTES[target] : target}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      if (isPage) navigate(target);
+                      else navigate('home', target);
+                    }}
+                  >
+                    {t}
+                  </a>
+                </li>
               ))}
             </ul>
           </div>
@@ -114,7 +126,11 @@ export default function Footer() {
             developer-umxie
           </a>
         </span>
-        <span><a href="#top">Privacy Policy</a> · <a href="#top">Terms</a></span>
+        <span>
+          <a href="#/" onClick={(e) => { e.preventDefault(); navigate('home'); }}>Privacy Policy</a>
+          {' · '}
+          <a href="#/" onClick={(e) => { e.preventDefault(); navigate('home'); }}>Terms</a>
+        </span>
       </div>
       <div className="wm" aria-hidden="true">AMPLIFY</div>
     </footer>

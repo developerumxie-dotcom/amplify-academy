@@ -21,25 +21,68 @@
   display:flex;
   flex-direction:column;
   align-items:center;
-  width:clamp(128px,13.5vw,172px);
+  width:clamp(152px,15.5vw,196px);
+  background:transparent;
 }
-.ph-video{width:100%;aspect-ratio:1/1;position:relative;pointer-events:none}
-.mv-source{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.mv-canvas,.mv-fallback{
+.ph-mascot{
+  width:100%;
+  aspect-ratio:4/5;
+  position:relative;
+  pointer-events:none;
+  background:transparent;
+}
+.ph-mascot img{
   position:relative;
   z-index:1;
   width:100%;
   height:100%;
   object-fit:contain;
+  object-position:center bottom;
   display:block;
-  filter:drop-shadow(0 10px 22px rgba(0,0,0,.65));
+  background:transparent;
+  filter:drop-shadow(0 14px 26px rgba(0,0,0,.55));
   transition:filter .4s var(--ease);
+  animation:phFloat 4.8s ease-in-out infinite;
 }
-.ph.on .mv-canvas{
-  filter:drop-shadow(0 10px 22px rgba(0,0,0,.65)) drop-shadow(0 0 14px rgba(212,255,0,.22));
+.ph-dots{
+  position:absolute;
+  inset:-6% -12% 4%;
+  z-index:0;
+  pointer-events:none;
+  -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 22%,#000 50%,transparent 96%);
+  mask-image:linear-gradient(to top,transparent 0%,#000 22%,#000 50%,transparent 96%);
 }
-.mv-fallback{
-  mix-blend-mode:screen;
-  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 58%, transparent 94%);
-  mask-image:radial-gradient(circle at 50% 50%, #000 58%, transparent 94%);
+.ph-dots span{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(212,255,0,.78);
+  box-shadow:0 0 8px rgba(212,255,0,.55);
+  opacity:0;
+  animation:phDotRise 4.4s ease-in-out infinite;
+}
+.ph-dots span:nth-child(1){left:14%;top:66%;width:3px;height:3px;animation-duration:4.2s;animation-delay:-.4s}
+.ph-dots span:nth-child(2){left:84%;top:58%;width:4px;height:4px;animation-duration:4.8s;animation-delay:-1.7s}
+.ph-dots span:nth-child(3){left:24%;top:42%;width:3.5px;height:3.5px;background:rgba(255,255,255,.6);box-shadow:0 0 6px rgba(255,255,255,.35);animation-duration:3.9s;animation-delay:-2.5s}
+.ph-dots span:nth-child(4){left:76%;top:74%;width:3px;height:3px;animation-duration:5.1s;animation-delay:-.9s}
+.ph-dots span:nth-child(5){left:48%;top:32%;width:2.5px;height:2.5px;animation-duration:4.6s;animation-delay:-3.1s}
+.ph-dots span:nth-child(6){left:10%;top:48%;width:4px;height:4px;animation-duration:5.3s;animation-delay:-2.1s}
+.ph-dots span:nth-child(7){left:88%;top:38%;width:2.5px;height:2.5px;background:rgba(255,255,255,.55);box-shadow:0 0 6px rgba(255,255,255,.3);animation-duration:4.1s;animation-delay:-1.2s}
+.ph.on .ph-dots span{
+  box-shadow:0 0 11px rgba(212,255,0,.85);
+}
+@keyframes phDotRise{
+  0%{opacity:0;transform:translate3d(0,12px,0) scale(.75)}
+  25%{opacity:.85}
+  70%{opacity:.55}
+  100%{opacity:0;transform:translate3d(4px,-28px,0) scale(.45)}
+}
+.ph:nth-child(3) .ph-mascot img{animation-delay:-1.2s}
+.ph:nth-child(4) .ph-mascot img{animation-delay:-2.4s}
+.ph:nth-child(5) .ph-mascot img{animation-delay:-3.6s}
+.ph.on .ph-mascot img{
+  filter:drop-shadow(0 14px 26px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(212,255,0,.24));
+}
+@keyframes phFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
 }

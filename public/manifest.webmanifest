@@ -1,0 +1,17 @@
+{
+  "name": "Amplify Academy",
+  "short_name": "Amplify",
+  "description": "The Career Launchpad — Digital Marketing, Content, Video Editing, AI & Agency Building.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "./favicon.png",
+      "sizes": "496x496",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

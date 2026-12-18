@@ -102,7 +102,7 @@
 /* Chat Input Bar */
 .inputContainer {
   padding: 12px 16px 14px;
-  background: rgba(18, 14, 32, 0.85);
+  background: #0F0F0F;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -272,7 +272,7 @@
 .formInput,
 .formSelect,
 .formTextarea {
-  background: rgba(25, 20, 42, 0.85);
+  background: #141414;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
   padding: 8px 12px;

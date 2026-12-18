@@ -60,10 +60,6 @@ export default function ServicesPage() {
         <div className="glow" style={{ width: 620, height: 620, right: '-100px', top: 0, background: 'radial-gradient(rgba(212,255,0,.14),transparent 70%)' }} />
         <div className="wrap subhero-grid">
           <div>
-            <a className="subback" href="#/" onClick={(e) => { e.preventDefault(); navigate('home'); }}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
-              Back to Home
-            </a>
             <div><Eyebrow>Amplify Digital Services</Eyebrow></div>
             <h1 id="h-sp">250+ Brands. <em>Real Agency Execution.</em></h1>
             <p className="lead">

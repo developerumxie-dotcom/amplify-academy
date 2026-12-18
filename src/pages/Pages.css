@@ -5,27 +5,6 @@
   overflow:hidden;
 }
 
-.subback{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  font:600 13.5px/1 var(--hd);
-  color:var(--mut);
-  text-decoration:none;
-  margin-bottom:20px;
-  transition:color .2s,transform .2s var(--ease);
-}
-
-.subback:hover{
-  color:var(--lime);
-  transform:translateX(-2px);
-}
-
-.subback svg{
-  width:16px;
-  height:16px;
-}
-
 .subhero-grid{
   display:grid;
   grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);

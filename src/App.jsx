@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Overlays from './components/Overlays.jsx';
+import AmplifyAI from './features/amplify-ai/AmplifyAI.jsx';
 import Hero from './sections/Hero.jsx';
 import Programs from './sections/Programs.jsx';
 import Curriculum from './sections/Curriculum.jsx';
@@ -192,6 +193,7 @@ export default function App() {
         })}
       </main>
       <Overlays page={page} />
+      <AmplifyAI />
     </>
   );
 }

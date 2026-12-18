@@ -112,7 +112,6 @@ export default function Overlays({ page = 'home' }) {
   return (
     <>
       <Background />
-      <Assistant />
       <nav className="mbar glass" aria-label="Mobile app navigation">
         {TABS.map(([id, label]) => (
           <a

@@ -39,7 +39,7 @@ export default function ChatLauncher({ isOpen, onClick }) {
     let camera;
     let mascotRoot = null;
     let mixer = null;
-    let clock = new THREE.Clock();
+    let timer = new THREE.Timer();
 
     let surgeProgress = 0.0;
     let isSurging = false;
@@ -254,8 +254,9 @@ export default function ChatLauncher({ isOpen, onClick }) {
     // 7. Render Loop
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
-      if (!clock) return;
-      const delta = clock.getDelta();
+      if (!timer) return;
+      timer.update();
+      const delta = timer.getDelta();
 
       if (mixer) {
         mixer.update(delta);
@@ -290,7 +291,7 @@ export default function ChatLauncher({ isOpen, onClick }) {
 
       // Mascot Motion: Looks straight forward first, then performs natural, gentle left/right glances
       if (mascotRoot && !isSurging) {
-        const elapsedTime = clock.getElapsedTime();
+        const elapsedTime = timer.getElapsed();
 
         // 1. Initial State: Always look completely straight ahead first (at least 2.5s)
         let targetX = 0;

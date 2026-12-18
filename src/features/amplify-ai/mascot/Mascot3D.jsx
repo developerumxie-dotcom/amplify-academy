@@ -28,7 +28,7 @@ export default function Mascot3D({ currentState = 'WELCOME', controller }) {
     let camera;
     let mascotRoot = null;
     let mixer = null;
-    let clock = new THREE.Clock();
+    let timer = new THREE.Timer();
 
     // 1. Initialize WebGL Renderer
     try {
@@ -161,8 +161,9 @@ export default function Mascot3D({ currentState = 'WELCOME', controller }) {
     // 7. Render Loop
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
-      const delta = clock.getDelta();
-      const elapsedTime = clock.getElapsedTime();
+      timer.update();
+      const delta = timer.getDelta();
+      const elapsedTime = timer.getElapsed();
 
       if (mixer) {
         mixer.update(delta);

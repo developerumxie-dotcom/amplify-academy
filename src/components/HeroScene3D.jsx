@@ -288,12 +288,13 @@ export default function HeroScene3D() {
         if (!disposed) setFailed(true);
       });
 
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
     const animate = () => {
       if (disposed) return;
       rafId = requestAnimationFrame(animate);
 
-      const dt = Math.min(clock.getDelta(), 0.05);
+      timer.update();
+      const dt = Math.min(timer.getDelta(), 0.05);
       if (mixer) mixer.update(dt);
 
       const hoverX = prefersReducedMotion() ? 0 : pointerParallax.x * 0.075;
